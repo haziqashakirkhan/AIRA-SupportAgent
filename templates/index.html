@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aria · Helio Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Conversation sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="/" aria-label="Aria home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7.5 16.5h9l2.25 3H5.25l2.25-3Z"/><path d="M5 14.5a7 7 0 0 1 14 0"/><path d="M12 4v3"/></svg>
+          </span>
+          <span class="brand-name">Aria</span>
+        </a>
+        <button class="icon-button sidebar-collapse" id="collapse-sidebar" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24"><path d="m14 7-5 5 5 5"/></svg>
+        </button>
+      </div>
+
+      <button class="new-chat" id="clear" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New chat</span>
+        <kbd>⌘ N</kbd>
+      </button>
+
+      <label class="search-box" for="conversation-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+        <input id="conversation-search" type="search" placeholder="Search conversations" autocomplete="off">
+      </label>
+
+      <nav class="conversation-nav" aria-label="Recent conversations">
+        <p class="nav-label">Recent</p>
+        <div id="conversation-list"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="footer-button" id="settings" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14h-.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V5h2.6v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+          <span>Appearance</span>
+        </button>
+        <div class="profile">
+          <span class="avatar">HS</span>
+          <div class="profile-text">
+            <strong>Helio Support</strong>
+            <span>Customer workspace</span>
+          </div>
+          <span class="status-dot" title="Online"></span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+    <main class="main">
+      <header class="mobile-header">
+        <button class="icon-button" id="open-sidebar" type="button" aria-label="Open sidebar">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <span>Aria</span>
+      </header>
+
+      <section id="welcome" class="welcome" aria-label="Welcome">
+        <div class="welcome-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7.5 16.5h9l2.25 3H5.25l2.25-3Z"/><path d="M5 14.5a7 7 0 0 1 14 0"/><path d="M12 4v3"/></svg>
+        </div>
+        <p class="eyebrow">HELIO SUPPORT</p>
+        <h1>What can I help you with?</h1>
+        <p class="welcome-copy">Get clear answers about your account, connection, or plan.</p>
+        <div class="suggestions" id="chips">
+          <button type="button">
+            <span>Connectivity</span>
+            <strong>My internet keeps dropping</strong>
+            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button">
+            <span>Billing</span>
+            <strong>Why is my bill higher this month?</strong>
+            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button">
+            <span>Plans</span>
+            <strong>How do I change my plan?</strong>
+            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="log" class="conversation" aria-live="polite" aria-label="Conversation"></section>
+
+      <div class="composer-area">
+        <form id="form" class="composer" autocomplete="off">
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Ask Aria anything" aria-label="Message"></textarea>
+          <div class="composer-actions">
+            <div class="composer-meta">Aria can make mistakes. Check important information.</div>
+            <button id="send" class="send-button" type="submit" aria-label="Send message" disabled>
+              <svg viewBox="0 0 24 24"><path d="m5 12 14-7-5 14-2-5-7-2Z"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
