@@ -1,4 +1,29 @@
+
+# Environment variables and secrets
 .env
+.env*
+
+# Python
 __pycache__/
+*.py[cod]
 venv/
+.venv/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Vercel
 .vercel/
+
